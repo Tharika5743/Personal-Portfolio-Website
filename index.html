@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,7 +30,6 @@
                     <h1>Hi, I'm <span>Noah</span><br>Schnapp From US</h1>
                 </div>
                 <div class="header-image">
-                  
                     <img src="profile.jpeg" alt="Noah Schnapp">
                 </div>
             </div>
@@ -41,9 +41,9 @@
         <div class="container">
             <div class="row">
                 <div class="about-col-1">
-                  
                     <img src="project1.jpeg" alt="About Noah Schnapp">
                 </div>
+
                 <div class="about-col-2">
                     <h1 class="sub-title">About Me</h1>
                     <p>I'm Noah Schnapp from US. I'm a Web Developer. I love to create beautiful and responsive websites using HTML, CSS and JavaScript.</p>
@@ -89,11 +89,13 @@
                     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nulla nibh, tincidunt sit amet sapien quis.</p>
                     <a href="#">Learn more</a>
                 </div>
+
                 <div>
                     <h2>UI/UX Design</h2>
                     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nulla nibh, tincidunt sit amet sapien quis.</p>
                     <a href="#">Learn more</a>
                 </div>
+
                 <div>
                     <h2>App Design</h2>
                     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nulla nibh, tincidunt sit amet sapien quis.</p>
@@ -107,6 +109,7 @@
     <div id="portfolio">
         <div class="container">
             <h1 class="sub-title">My Work</h1>
+
             <div class="work-list">
                 <div class="work">
                     <img src="project2.jpg" alt="Social Media App">
@@ -116,6 +119,7 @@
                         <a href="#"></a>
                     </div>
                 </div>
+
                 <div class="work">
                     <img src="project3.jpg" alt="Music App">
                     <div class="layer">
@@ -124,6 +128,7 @@
                         <a href="#"></a>
                     </div>
                 </div>
+
                 <div class="work">
                     <img src="project4.jpeg" alt="Online Shopping App">
                     <div class="layer">
@@ -133,6 +138,7 @@
                     </div>
                 </div>
             </div>
+
             <a href="#" class="btn">See more</a>
         </div>
     </div>
@@ -147,36 +153,50 @@
                     <p>8438773828</p>
                     <a href="images/my-cv.pdf" download class="btn btn2">Download CV</a>
                 </div>
+
                 <div class="contact-right">
-                    <form>
-                        <input type="text" name="Name" placeholder="Your Name" required>
-                        <input type="email" name="Email" placeholder="Your Email" required>
-                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                        <button type="submit" class="btn btn2">Submit</button>
+                    <form id="contact-form">
+                        <input type="text" name="name" placeholder="Your Name" required>
+
+                        <input type="email" name="email" placeholder="Your Email" required>
+
+                        <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+
+                        <button type="submit" class="btn btn2" id="submit-btn">Submit</button>
+
+                        <p id="form-status"></p>
                     </form>
                 </div>
+
                 <div class="copyright">
-                  <p>Copyright @Noah Schnapp. Made by Noah Schnapp</p>
+                    <p>Copyright @Noah Schnapp. Made by Noah Schnapp</p>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Tab Navigation Script -->
     <script>
         var tablinks = document.getElementsByClassName("tab-links");
         var tabcontents = document.getElementsByClassName("tab-contents");
 
         function opentab(tabname) {
-            for (tablink of tablinks) {
+            for (let tablink of tablinks) {
                 tablink.classList.remove("active-link");
             }
-            for (tabcontent of tabcontents) {
+
+            for (let tabcontent of tabcontents) {
                 tabcontent.classList.remove("active-tab");
             }
+
             event.currentTarget.classList.add("active-link");
             document.getElementById(tabname).classList.add("active-tab");
         }
     </script>
 
+    <!-- Contact Form Script -->
+    <script src="script.js"></script>
+
 </body>
 </html>
+
