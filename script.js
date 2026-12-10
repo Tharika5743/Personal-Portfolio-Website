@@ -1,4 +1,4 @@
-// Mobile Menu Toggle
+// // Mobile Menu Toggle
 const menuBtn = document.getElementById("menuBtn");
 const menu = document.getElementById("menu");
 
@@ -28,3 +28,32 @@ function opentab(tabname, event) {
   event.currentTarget.classList.add("active-link");
   document.getElementById(tabname).classList.add("active-tab");
 }
+
+// Contact Form -> Google Sheet
+const scriptURL = "PASTE_YOUR_WEB_APP_URL_HERE";
+const form = document.forms["submit-to-google-sheet"];
+const msg = document.getElementById("msg");
+
+if (form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    msg.innerHTML = "Sending...";
+
+    fetch(scriptURL, { method: "POST", body: new FormData(form) })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.result === "success") {
+          msg.innerHTML = "Message sent successfully";
+          form.reset();
+        } else {
+          msg.innerHTML = "Something went wrong. Try again.";
+        }
+        setTimeout(() => {
+          msg.innerHTML = "";
+        }, 5000);
+      })
+      .catch(() => {
+        msg.innerHTML = "Something went wrong. Try again.";
+      });
+  });
+} Menu Toggl
