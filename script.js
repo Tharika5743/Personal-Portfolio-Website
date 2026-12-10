@@ -80,5 +80,6 @@ if (contactForm) {
         submitBtn.innerText = "Submit";
 
     });
+  console.log("Contact script loaded");
 
 }
