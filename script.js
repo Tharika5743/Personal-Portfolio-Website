@@ -1,4 +1,4 @@
-// // Mobile Menu Toggle
+// Mobile Menu Toggle
 const menuBtn = document.getElementById("menuBtn");
 const menu = document.getElementById("menu");
 
@@ -29,31 +29,56 @@ function opentab(tabname, event) {
   document.getElementById(tabname).classList.add("active-tab");
 }
 
-// Contact Form -> Google Sheet
-const scriptURL = "PASTE_YOUR_WEB_APP_URL_HERE";
-const form = document.forms["submit-to-google-sheet"];
-const msg = document.getElementById("msg");
+// GOOGLE SHEETS CONTACT FORM
 
-if (form) {
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    msg.innerHTML = "Sending...";
+const scriptURL = "https://script.google.com/macros/s/AKfycbyw7iD4NQ8lkSjaZPphgTEzoTcc0gw6WqdxgTv2UhEqloStEhxzjx8ga55TolToNyQ8QQ/exec";
 
-    fetch(scriptURL, { method: "POST", body: new FormData(form) })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.result === "success") {
-          msg.innerHTML = "Message sent successfully";
-          form.reset();
-        } else {
-          msg.innerHTML = "Something went wrong. Try again.";
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const submitBtn = document.getElementById("submit-btn");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", async function(e) {
+
+        e.preventDefault();
+
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Sending...";
+
+        formStatus.innerText = "Sending your message...";
+
+        const formData = new FormData(contactForm);
+
+        try {
+
+            await fetch(scriptURL, {
+                method: "POST",
+                mode: "no-cors",
+                body: new URLSearchParams(formData)
+            });
+
+            formStatus.innerText =
+                "Message Sent Successfully!";
+
+            formStatus.style.color = "green";
+
+            contactForm.reset();
+
+        } catch (error) {
+
+            console.error(error);
+
+            formStatus.innerText =
+                "Something went wrong. Please try again.";
+
+            formStatus.style.color = "red";
+
         }
-        setTimeout(() => {
-          msg.innerHTML = "";
-        }, 5000);
-      })
-      .catch(() => {
-        msg.innerHTML = "Something went wrong. Try again.";
-      });
-  });
-} Menu Toggl
+
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Submit";
+
+    });
+
+}
